@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>누나 나랑 야구보러갈래요?</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ffe4e6, #fff1f2);
+  overflow: hidden;
+}
+
+
+}
+
+    }
+
+    .wrap {
+<img src="cat.png" class="bg-illust" />
+  position: relative;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 40px 30px;
+  border-radius: 24px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+  overflow: hidden;
+}
+
+/* 배경 캐릭터 */
+.bg-illust {
+  position: absolute;
+  width: 260px;
+  right: -40px;
+  bottom: -20px;
+  opacity: 0.15;   /* ⭐ 제일 중요 */
+  pointer-events: none;
+}
+
+/* 글, 버튼을 위로 */
+.wrap > *:not(.bg-illust) {
+  position: relative;
+  z-index: 1;
+}
+
+}
+
+.bg-point {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle, #ffb3c1, transparent 70%);
+  top: -40px;
+  right: -40px;
+  z-index: 0;
+}
+
+.wrap > * {
+  position: relative;
+  z-index: 1;
+}
+
+}
+
+}
+
+       <img src="cat.png" class="illust" />
+        .illust {
+  width: 140px;
+  margin: 0 auto 16px;
+  display: block;
+}
+
+
+    
+
+
+
+
+      h1 {
+      font-size: 28px;
+      margin-bottom: 40px;
+    }
+
+    .buttons {
+       position: relative;
+       width: 100%;
+       height: 200px;
+    }
+
+    button {
+      font-size: 18px;
+      padding: 12px 24px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      position: absolute;
+      transition: top 0.2s, left 0.2s;
+    }
+
+    #yes {
+      left: 40%;
+      background: linear-gradient(180deg, #0f2027, #203a43, #2c5364);
+      color: white;
+
+    }
+
+    #no {
+      left: 55%;
+      background: #e0e0e0;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>누나 나랑 야구 보러 갈래요?</h1>
+    <div class="buttons">
+      <button id="yes">YES</button>
+      <button id="no">NO</button>
+    </div>
+  </div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const box = document.querySelector(".buttons");
+
+// YES 클릭
+yesBtn.addEventListener("click", () => {
+  alert("약속된 거예요 😉");
+});
+
+let btnX = 0;
+let btnY = 0;
+
+function clamp(v, min, max) {
+  return Math.min(Math.max(v, min), max);
+}
+
+// 시작 가운데 배치
+function setStartPosition() {
+  const center = box.offsetWidth / 2;
+
+  // YES 왼쪽
+  const yesX = center - yesBtn.offsetWidth - 15;
+  yesBtn.style.left = yesX + "px";
+  yesBtn.style.top = "60px";
+
+  // NO 오른쪽
+  btnX = center + 15;
+  btnY = 60;
+  noBtn.style.left = btnX + "px";
+  noBtn.style.top = btnY + "px";
+}
+
+window.addEventListener("load", setStartPosition);
+window.addEventListener("resize", setStartPosition);
+
+// 도망 로직
+function moveAway(pointerX, pointerY) {
+  const rect = noBtn.getBoundingClientRect();
+  const centerX = rect.left + rect.width / 2;
+  const centerY = rect.top + rect.height / 2;
+
+  const dx = centerX - pointerX;
+  const dy = centerY - pointerY;
+  const dist = Math.sqrt(dx * dx + dy * dy);
+
+  const trigger = 110;
+
+  if (dist < trigger) {
+    const power = (trigger - dist) / trigger;
+
+    btnX += (dx / dist) * power * 12;
+    btnY += (dy / dist) * power * 12;
+
+    const maxX = box.offsetWidth - noBtn.offsetWidth;
+    const maxY = box.offsetHeight - noBtn.offsetHeight;
+
+    btnX = clamp(btnX, 0, maxX);
+    btnY = clamp(btnY, 0, maxY);
+
+    noBtn.style.left = btnX + "px";
+    noBtn.style.top = btnY + "px";
+  }
+}
+
+// PC
+document.addEventListener("mousemove", (e) => {
+  moveAway(e.clientX, e.clientY);
+});
+
+// 모바일
+document.addEventListener("touchmove", (e) => {
+  moveAway(e.touches[0].clientX, e.touches[0].clientY);
+});
+</script>
+
+</body>
+</html>
+
